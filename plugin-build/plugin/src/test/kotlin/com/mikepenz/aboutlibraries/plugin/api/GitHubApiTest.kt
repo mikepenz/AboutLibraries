@@ -44,4 +44,18 @@ class GitHubApiTest {
         // the url is not parseable
         assertNull(discoverBase("not a url"))
     }
+
+    @Test
+    fun `encoded characters outside of github identifiers are rejected`() {
+        // encoded quotes
+        assertNull(discoverBase("https://github.com/mikepenz/AboutLibraries%22%2C%22operationName%22%3A%22x"))
+        assertNull(discoverBase("https://github.com/mike%22penz/AboutLibraries"))
+        // encoded backslashes
+        assertNull(discoverBase("https://github.com/mikepenz/About%5CLibraries"))
+        assertNull(discoverBase("https://github.com/mike%5Cpenz/AboutLibraries"))
+        // encoded spaces
+        assertNull(discoverBase("https://github.com/mikepenz/About%20Libraries"))
+        // only the `.git` suffix as repository name
+        assertNull(discoverBase("https://github.com/mikepenz/.git"))
+    }
 }

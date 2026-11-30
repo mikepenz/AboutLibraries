@@ -202,6 +202,9 @@ private val MAVEN_SCM_PREFIX = Regex("^scm:[^:]+:", RegexOption.IGNORE_CASE)
 
 private val GITHUB_HOSTS = setOf("github.com", "www.github.com")
 
+/** owners and repositories on GitHub only consist of letters, digits, `-`, `_` and `.` */
+private val GITHUB_IDENTIFIER = Regex("^[A-Za-z0-9._-]+$")
+
 /**
  * Retrieves username (or org) and repository from the repository url
  *
@@ -219,11 +222,17 @@ internal fun discoverBase(url: String): Pair<String, String>? {
             // nested paths like `https://github.com/qos-ch/slf4j/slf4j-parent` — the
             // repository is identified by the first two path segments, deeper ones are ignored
             val parts = uri.path.orEmpty().splitToSequence('/').filter { it.isNotBlank() }.take(2).toList()
-            if (parts.size < 2) {
+            val owner = parts.getOrNull(0)
+            val repository = parts.getOrNull(1)?.removeSuffix(".git")
+            if (owner == null || repository == null) {
                 // the url does not carry both, an owner (or org) and a repository name
                 null
+            } else if (!GITHUB_IDENTIFIER.matches(owner) || !GITHUB_IDENTIFIER.matches(repository)) {
+                // the path is decoded, reject anything that is not a valid GitHub identifier
+                // as the values are interpolated into api urls and the graphql request body
+                null
             } else {
-                parts[0] to parts[1].removeSuffix(".git")
+                owner to repository
             }
         }
     } catch (t: Throwable) {
