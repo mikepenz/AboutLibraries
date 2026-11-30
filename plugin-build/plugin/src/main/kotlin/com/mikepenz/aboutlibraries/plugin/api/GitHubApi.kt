@@ -200,6 +200,8 @@ internal class GitHubApi(
 
 private val MAVEN_SCM_PREFIX = Regex("^scm:[^:]+:", RegexOption.IGNORE_CASE)
 
+private val GITHUB_HOSTS = setOf("github.com", "www.github.com")
+
 /**
  * Retrieves username (or org) and repository from the repository url
  *
@@ -209,8 +211,8 @@ internal fun discoverBase(url: String): Pair<String, String>? {
     return try {
         val cleanedUrl = url.trim().replaceFirst(MAVEN_SCM_PREFIX, "")
         val uri = URI(cleanedUrl)
-        // only repositories hosted on `github` can be resolved via the GitHub api
-        if (uri.host?.contains("github") != true) {
+        // only repositories hosted on github.com can be resolved via the GitHub api
+        if (uri.host?.lowercase() !in GITHUB_HOSTS) {
             null
         } else {
             // maven appends module names to an inherited repository url, resulting in

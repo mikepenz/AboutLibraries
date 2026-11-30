@@ -20,6 +20,7 @@ class GitHubApiTest {
         assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://github.com/mikepenz/AboutLibraries"))
         assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://github.com/mikepenz/AboutLibraries/"))
         assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://github.com/mikepenz/AboutLibraries.git"))
+        assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://www.github.com/mikepenz/AboutLibraries"))
         assertEquals("qos-ch" to "slf4j", discoverBase("https://github.com/qos-ch/slf4j.git/slf4j-parent"))
     }
 
@@ -35,6 +36,9 @@ class GitHubApiTest {
         assertNull(discoverBase("https://github.com/mikepenz"))
         // the host is not github
         assertNull(discoverBase("https://gitlab.com/mikepenz/AboutLibraries"))
+        // hosts that merely contain `github` are not github
+        assertNull(discoverBase("https://notgithub.com/qos-ch/slf4j/module"))
+        assertNull(discoverBase("https://github.example.com/qos-ch/slf4j"))
         // `github.com` in the path does not make it a github repository
         assertNull(discoverBase("https://example.com/github.com/mikepenz/AboutLibraries"))
         // the url is not parseable
