@@ -24,6 +24,12 @@ class GitHubApiTest {
     }
 
     @Test
+    fun `maven scm prefixed repository urls are discovered`() {
+        assertEquals("qos-ch" to "slf4j", discoverBase("scm:git:https://github.com/qos-ch/slf4j.git"))
+        assertEquals("qos-ch" to "slf4j", discoverBase("scm:git:git://github.com/qos-ch/slf4j.git"))
+    }
+
+    @Test
     fun `incomplete malformed or non github urls are not discovered`() {
         // no repository name
         assertNull(discoverBase("https://github.com/mikepenz"))

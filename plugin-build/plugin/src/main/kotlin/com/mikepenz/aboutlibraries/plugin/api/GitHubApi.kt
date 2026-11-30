@@ -198,6 +198,8 @@ internal class GitHubApi(
     }
 }
 
+private val MAVEN_SCM_PREFIX = Regex("^scm:[^:]+:", RegexOption.IGNORE_CASE)
+
 /**
  * Retrieves username (or org) and repository from the repository url
  *
@@ -205,7 +207,8 @@ internal class GitHubApi(
  */
 internal fun discoverBase(url: String): Pair<String, String>? {
     return try {
-        val uri = URI(url.trim())
+        val cleanedUrl = url.trim().replaceFirst(MAVEN_SCM_PREFIX, "")
+        val uri = URI(cleanedUrl)
         // only repositories hosted on `github` can be resolved via the GitHub api
         if (uri.host?.contains("github") != true) {
             null
