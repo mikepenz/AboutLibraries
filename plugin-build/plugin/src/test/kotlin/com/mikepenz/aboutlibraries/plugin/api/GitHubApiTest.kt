@@ -1,0 +1,37 @@
+package com.mikepenz.aboutlibraries.plugin.api
+
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Test
+
+class GitHubApiTest {
+
+    /**
+     * https://github.com/mikepenz/AboutLibraries/issues/1488 — maven appends module names to an
+     * inherited scm url, which must not hide the repository itself from the license lookup.
+     */
+    @Test
+    fun `module paths appended to the repository url do not hide the repository`() {
+        assertEquals("qos-ch" to "slf4j", discoverBase("https://github.com/qos-ch/slf4j/slf4j-parent/slf4j-api"))
+    }
+
+    @Test
+    fun `repository urls with trailing slash or git suffix are discovered`() {
+        assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://github.com/mikepenz/AboutLibraries"))
+        assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://github.com/mikepenz/AboutLibraries/"))
+        assertEquals("mikepenz" to "AboutLibraries", discoverBase("https://github.com/mikepenz/AboutLibraries.git"))
+        assertEquals("qos-ch" to "slf4j", discoverBase("https://github.com/qos-ch/slf4j.git/slf4j-parent"))
+    }
+
+    @Test
+    fun `incomplete malformed or non github urls are not discovered`() {
+        // no repository name
+        assertNull(discoverBase("https://github.com/mikepenz"))
+        // the host is not github
+        assertNull(discoverBase("https://gitlab.com/mikepenz/AboutLibraries"))
+        // `github.com` in the path does not make it a github repository
+        assertNull(discoverBase("https://example.com/github.com/mikepenz/AboutLibraries"))
+        // the url is not parseable
+        assertNull(discoverBase("not a url"))
+    }
+}

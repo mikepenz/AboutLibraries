@@ -10,6 +10,7 @@ import groovy.json.JsonSlurper
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.OutputStreamWriter
+import java.net.URI
 import java.net.URL
 
 internal class GitHubApi(
@@ -178,21 +179,6 @@ internal class GitHubApi(
     }
 
     /**
-     * Retrieves username (or org) and repository from the repository url
-     *
-     * https://github.com/mikepenz/AboutLibraries
-     */
-    private fun discoverBase(url: String): Pair<String, String>? {
-        val parts = url.split("/").filter { it.isNotBlank() }
-        if (parts.size > 3) {
-            if (parts[parts.size - 3].contains("github")) {
-                return parts[parts.size - 2] to parts[parts.size - 1].removeSuffix(".git")
-            }
-        }
-        return null
-    }
-
-    /**
      * Updates the [rateLimit] and logs error in case of the limit being exhausted.
      */
     private fun updateAndCheckRateLimit() {
@@ -209,5 +195,34 @@ internal class GitHubApi(
         private val LOGGER: Logger = LoggerFactory.getLogger(GitHubApi::class.java)
 
         private val remoteFundingCache = HashMap<String, Set<Funding>>()
+    }
+}
+
+/**
+ * Retrieves username (or org) and repository from the repository url
+ *
+ * https://github.com/mikepenz/AboutLibraries
+ */
+internal fun discoverBase(url: String): Pair<String, String>? {
+    return try {
+        val uri = URI(url.trim())
+        // only repositories hosted on `github` can be resolved via the GitHub api
+        if (uri.host?.contains("github") != true) {
+            null
+        } else {
+            // maven appends module names to an inherited repository url, resulting in
+            // nested paths like `https://github.com/qos-ch/slf4j/slf4j-parent` — the
+            // repository is identified by the first two path segments, deeper ones are ignored
+            val parts = uri.path.orEmpty().splitToSequence('/').filter { it.isNotBlank() }.take(2).toList()
+            if (parts.size < 2) {
+                // the url does not carry both, an owner (or org) and a repository name
+                null
+            } else {
+                parts[0] to parts[1].removeSuffix(".git")
+            }
+        }
+    } catch (t: Throwable) {
+        // the url is malformed and cannot be resolved to a repository
+        null
     }
 }
