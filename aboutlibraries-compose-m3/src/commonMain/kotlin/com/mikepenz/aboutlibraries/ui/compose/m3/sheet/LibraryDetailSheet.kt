@@ -72,7 +72,7 @@ fun LibraryDetailSheet(
     modifier: Modifier = Modifier,
     actionMode: LibraryActionMode = LibraryActionMode.Chips,
     actionLabels: LibraryActionBadges = DefaultLibraryActionBadges,
-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState: SheetState = @Suppress("DEPRECATION") rememberModalBottomSheetState(skipPartiallyExpanded = true),
     contentWindowInsets: @Composable () -> WindowInsets = { WindowInsets(0, 0, 0, 0) },
     dragHandle: (@Composable () -> Unit)? = { DefaultDragHandle(style) },
     onActionClick: ((Library, LibraryActionKind) -> Boolean)? = null,

@@ -246,7 +246,7 @@ fun LibrariesContainer(
             style = style,
             actionMode = actionMode,
             actionLabels = actionLabels,
-            sheetState = sheetState ?: rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            sheetState = sheetState ?: @Suppress("DEPRECATION") rememberModalBottomSheetState(skipPartiallyExpanded = true),
             onActionClick = onActionClick,
         )
     }

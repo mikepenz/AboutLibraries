@@ -384,6 +384,7 @@ fun App(libs: Libs?) {
 
             // Mobile: bottom sheet
             if (isMobile && showSettings) {
+                @Suppress("DEPRECATION")
                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
                 ModalBottomSheet(
                     onDismissRequest = { showSettings = false },
