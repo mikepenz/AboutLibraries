@@ -19,7 +19,8 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":aboutlibraries-compose"))
             implementation(project(":sample:shared"))
-            implementation(compose.components.resources)
+            implementation(baseLibs.jetbrains.compose.runtime)
+            implementation(baseLibs.jetbrains.compose.components.resources)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)

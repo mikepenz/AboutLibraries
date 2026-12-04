@@ -61,14 +61,15 @@ kotlin {
             implementation(project(":aboutlibraries-compose-m2"))
             implementation(project(":aboutlibraries-compose-m3"))
 
-            implementation(compose.foundation)
-            implementation(compose.ui)
-            implementation(compose.uiUtil)
-            implementation(compose.components.resources)
-            implementation(compose.material)
-            implementation(compose.material3)
+            implementation(baseLibs.jetbrains.compose.foundation)
+            implementation(baseLibs.jetbrains.compose.runtime)
+            implementation(baseLibs.jetbrains.compose.ui)
+            implementation(baseLibs.jetbrains.compose.ui.util)
+            implementation(baseLibs.jetbrains.compose.components.resources)
+            implementation(baseLibs.jetbrains.compose.material)
+            implementation(baseLibs.jetbrains.compose.material3)
 
-            implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")
+            implementation(baseLibs.jetbrains.compose.material.icons.extended)
         }
     }
 }

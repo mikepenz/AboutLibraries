@@ -28,15 +28,15 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 api(project(":aboutlibraries-core"))
-                implementation(compose.runtime)
-                implementation(compose.ui)
-                implementation(compose.foundation)
+                implementation(baseLibs.jetbrains.compose.runtime)
+                implementation(baseLibs.jetbrains.compose.ui)
+                implementation(baseLibs.jetbrains.compose.foundation)
             }
         }
 
         val androidMain by getting {
             dependencies {
-                implementation(compose.preview)
+                implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
             }
         }
     }

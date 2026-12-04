@@ -43,12 +43,12 @@ composeCompiler {
 
 dependencies {
     // implementation(compose.desktop.currentOs)
-    implementation(compose.runtime)
-    implementation(compose.foundation)
-    implementation(compose.material)
-    implementation(compose.material3)
-    implementation(compose.components.resources)
-    implementation(compose.components.uiToolingPreview)
+    implementation(baseLibs.androidx.compose.runtime)
+    implementation(baseLibs.androidx.compose.foundation)
+    implementation(baseLibs.androidx.compose.material)
+    implementation(baseLibs.androidx.compose.material3)
+    implementation(baseLibs.jetbrains.compose.components.resources)
+    implementation(baseLibs.androidx.compose.ui.tooling.preview)
 
     implementation(project(":aboutlibraries-core"))
     implementation(project(":aboutlibraries-compose-m2"))
@@ -67,7 +67,7 @@ dependencies {
     "stagingImplementation"(libs.okhttp.core)
 
     // https://mvnrepository.com/artifact/androidx.compose.material/material-icons-core
-    implementation("androidx.compose.material:material-icons-extended:1.7.8")
+    implementation(baseLibs.androidx.compose.material.icons.extended)
 
     // used to test matching of license names
 //    implementation("com.github.librepdf:openpdf:1.3.43")

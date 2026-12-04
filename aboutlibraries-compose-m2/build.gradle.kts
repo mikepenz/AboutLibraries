@@ -30,16 +30,16 @@ kotlin {
                 api(project(":aboutlibraries-core"))
                 api(project(":aboutlibraries-compose"))
 
-                implementation(compose.runtime)
-                implementation(compose.ui)
-                implementation(compose.foundation)
-                implementation(compose.material)
+                implementation(baseLibs.jetbrains.compose.runtime)
+                implementation(baseLibs.jetbrains.compose.ui)
+                implementation(baseLibs.jetbrains.compose.foundation)
+                implementation(baseLibs.jetbrains.compose.material)
             }
         }
 
         val androidMain by getting {
             dependencies {
-                implementation(compose.preview)
+                implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
                 implementation(libs.androidx.core.ktx)
             }
         }
