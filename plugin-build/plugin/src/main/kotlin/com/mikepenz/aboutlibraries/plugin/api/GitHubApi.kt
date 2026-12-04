@@ -10,6 +10,7 @@ import groovy.json.JsonSlurper
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.OutputStreamWriter
+import java.net.URI
 import java.net.URL
 
 internal class GitHubApi(
@@ -178,21 +179,6 @@ internal class GitHubApi(
     }
 
     /**
-     * Retrieves username (or org) and repository from the repository url
-     *
-     * https://github.com/mikepenz/AboutLibraries
-     */
-    private fun discoverBase(url: String): Pair<String, String>? {
-        val parts = url.split("/").filter { it.isNotBlank() }
-        if (parts.size > 3) {
-            if (parts[parts.size - 3].contains("github")) {
-                return parts[parts.size - 2] to parts[parts.size - 1].removeSuffix(".git")
-            }
-        }
-        return null
-    }
-
-    /**
      * Updates the [rateLimit] and logs error in case of the limit being exhausted.
      */
     private fun updateAndCheckRateLimit() {
@@ -209,5 +195,48 @@ internal class GitHubApi(
         private val LOGGER: Logger = LoggerFactory.getLogger(GitHubApi::class.java)
 
         private val remoteFundingCache = HashMap<String, Set<Funding>>()
+    }
+}
+
+private val MAVEN_SCM_PREFIX = Regex("^scm:[^:]+:", RegexOption.IGNORE_CASE)
+
+private val GITHUB_HOSTS = setOf("github.com", "www.github.com")
+
+/** owners and repositories on GitHub only consist of letters, digits, `-`, `_` and `.` */
+private val GITHUB_IDENTIFIER = Regex("^[A-Za-z0-9._-]+$")
+
+/**
+ * Retrieves username (or org) and repository from the repository url
+ *
+ * https://github.com/mikepenz/AboutLibraries
+ */
+internal fun discoverBase(url: String): Pair<String, String>? {
+    return try {
+        val cleanedUrl = url.trim().replaceFirst(MAVEN_SCM_PREFIX, "")
+        val uri = URI(cleanedUrl)
+        // only repositories hosted on github.com can be resolved via the GitHub api
+        if (uri.host?.lowercase() !in GITHUB_HOSTS) {
+            null
+        } else {
+            // maven appends module names to an inherited repository url, resulting in
+            // nested paths like `https://github.com/qos-ch/slf4j/slf4j-parent` — the
+            // repository is identified by the first two path segments, deeper ones are ignored
+            val parts = uri.path.orEmpty().splitToSequence('/').filter { it.isNotBlank() }.take(2).toList()
+            val owner = parts.getOrNull(0)
+            val repository = parts.getOrNull(1)?.removeSuffix(".git")
+            if (owner == null || repository == null) {
+                // the url does not carry both, an owner (or org) and a repository name
+                null
+            } else if (!GITHUB_IDENTIFIER.matches(owner) || !GITHUB_IDENTIFIER.matches(repository)) {
+                // the path is decoded, reject anything that is not a valid GitHub identifier
+                // as the values are interpolated into api urls and the graphql request body
+                null
+            } else {
+                owner to repository
+            }
+        }
+    } catch (t: Throwable) {
+        // the url is malformed and cannot be resolved to a repository
+        null
     }
 }
