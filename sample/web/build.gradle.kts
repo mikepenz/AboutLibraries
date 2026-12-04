@@ -22,8 +22,9 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":aboutlibraries-compose"))
             implementation(project(":sample:shared"))
-            implementation(compose.foundation)
-            implementation(compose.components.resources)
+            implementation(baseLibs.jetbrains.compose.foundation)
+            implementation(baseLibs.jetbrains.compose.runtime)
+            implementation(baseLibs.jetbrains.compose.components.resources)
         }
     }
 }

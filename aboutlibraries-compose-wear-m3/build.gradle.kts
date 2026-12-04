@@ -25,8 +25,8 @@ dependencies {
     implementation(baseLibs.androidx.compose.wear.foundation)
     implementation(baseLibs.androidx.compose.wear.material3)
 
-    implementation(compose.preview)
-    debugImplementation(compose.uiTooling)
+    implementation(baseLibs.androidx.compose.ui.tooling.preview)
+    debugImplementation(baseLibs.androidx.compose.ui.tooling)
     debugImplementation(baseLibs.androidx.compose.wear.ui.tooling)
 
     implementation(libs.androidx.core.ktx)

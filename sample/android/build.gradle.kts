@@ -24,17 +24,17 @@ dependencies {
     implementation(project(":aboutlibraries-compose-m2"))
     implementation(project(":aboutlibraries-compose-m3"))
     implementation(project(":sample:shared"))
-    implementation(compose.foundation)
-    implementation(compose.material)
-    implementation(compose.material3)
-    implementation(compose.components.resources)
+    implementation(baseLibs.androidx.compose.foundation)
+    implementation(baseLibs.androidx.compose.material)
+    implementation(baseLibs.androidx.compose.material3)
+    implementation(baseLibs.jetbrains.compose.components.resources)
     implementation(libs.androidx.activity.compose)
-    debugImplementation(compose.uiTooling)
+    debugImplementation(baseLibs.androidx.compose.ui.tooling)
 
     // Recomposition-stability tests
     androidTestImplementation(libs.dejavu)
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation(baseLibs.androidx.compose.ui.test.junit4)
+    debugImplementation(baseLibs.androidx.compose.ui.test.manifest)
 }
 
 compose.resources {

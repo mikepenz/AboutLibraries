@@ -78,6 +78,9 @@ fun DefaultSearchField(
             if (query.isEmpty()) {
                 BasicText(text = placeholder, style = textStyle.copy(color = placeholderColor), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+            // Value-based BasicTextField is deprecated in Compose 1.13 in favour of the TextFieldState overload;
+            // migrating changes caret/IME behaviour, so keep it until that is handled separately.
+            @Suppress("DEPRECATION")
             BasicTextField(
                 value = query,
                 onValueChange = onQueryChange,

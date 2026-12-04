@@ -17,7 +17,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -72,7 +73,7 @@ fun LibraryDetailSheet(
     modifier: Modifier = Modifier,
     actionMode: LibraryActionMode = LibraryActionMode.Chips,
     actionLabels: LibraryActionBadges = DefaultLibraryActionBadges,
-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState: SheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)),
     contentWindowInsets: @Composable () -> WindowInsets = { WindowInsets(0, 0, 0, 0) },
     dragHandle: (@Composable () -> Unit)? = { DefaultDragHandle(style) },
     onActionClick: ((Library, LibraryActionKind) -> Boolean)? = null,

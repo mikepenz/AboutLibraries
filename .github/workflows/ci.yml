@@ -144,7 +144,7 @@ jobs:
 
       - name: Run Api Validation
         if: github.event_name == 'pull_request'
-        run: ./gradlew apiCheck
+        run: ./gradlew checkKotlinAbi
 
       - name: Run Tests
         run: |

@@ -6,6 +6,7 @@ buildscript {
 
 plugins {
     alias(baseLibs.plugins.conventionPlugin)
+    alias(baseLibs.plugins.tapmoc) apply false
     alias(baseLibs.plugins.androidApplication) apply false
     alias(baseLibs.plugins.androidLibrary) apply false
     alias(baseLibs.plugins.androidKmpLibrary) apply false
@@ -17,7 +18,6 @@ plugins {
     alias(baseLibs.plugins.dokka)
     alias(baseLibs.plugins.aboutLibraries) apply false
     alias(baseLibs.plugins.mavenPublish) apply false
-    alias(baseLibs.plugins.binaryCompatiblityValidator) apply false
     alias(baseLibs.plugins.versionCatalogUpdate) apply false
     alias(baseLibs.plugins.stabilityAnalyzer) apply false
     alias(baseLibs.plugins.paparazzi) apply false

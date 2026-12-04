@@ -14,7 +14,7 @@ The Gradle plugin lives in a **separate Gradle build** under `plugin-build/`. Th
 ```bash
 ./gradlew build                                          # Build all modules
 ./gradlew lintDebug                                      # Lint Android modules
-./gradlew apiCheck                                       # Binary compatibility validation
+./gradlew checkKotlinAbi                                       # Binary compatibility validation
 ./gradlew :sample:android:assembleDebug                  # Build Android sample
 ./gradlew :sample:android:verifyPaparazziDebug           # Run Paparazzi screenshot tests
 ./gradlew :sample:android:recordPaparazziDebug           # Update (record) screenshot baselines
@@ -94,7 +94,7 @@ All Compose modules follow the same pattern: `aboutlibraries-compose` provides t
 - **Kotlin Serialization** — JSON parsing in core module
 - **Paparazzi** — Screenshot testing in `sample/android`
 - **Gradle TestKit** — Functional plugin tests
-- **Binary Compatibility Validator** — `apiCheck` enforces public API stability
+- **Kotlin ABI validation** — `checkKotlinAbi` enforces public API stability
 
 ## Version & Publishing
 
