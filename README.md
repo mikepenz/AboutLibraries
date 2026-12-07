@@ -98,9 +98,8 @@ Tapping a library opens its details — inline, in a dialog, or in a bottom shee
 
 ## Latest releases 🛠
 
+- Compose 1.13.x | New UI | AGP 9 | Kotlin 2.5 | Compile 37.1 | [v15.4.0-rc01](https://github.com/mikepenz/AboutLibraries/tree/15.4.0-rc01)
 - Compose 1.12.x | New UI | AGP 9 | Kotlin 2.4 | Compile 37 | [v15.3.0](https://github.com/mikepenz/AboutLibraries/tree/15.3.0)
-- Compose 1.11.x | New UI | AGP 9 | Kotlin 2.4 | Compile 37 | [v15.1.1](https://github.com/mikepenz/AboutLibraries/tree/15.1.1)
-- Compose 1.10.x | AGP 9 | [v14.1.0](https://github.com/mikepenz/AboutLibraries/tree/14.1.0)
 
 ## Gradle Plugin
 
