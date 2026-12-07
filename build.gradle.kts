@@ -56,6 +56,8 @@ plugins.withType<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin> {
         resolution("fast-uri", "3.1.9")
         resolution("proxy-addr", "2.0.8")
         resolution("terser", "5.51.3")
+        resolution("glob", "14.0.6")
+        resolution("minimatch", "11.0.8")
         resolution("ajv", "8.18.0")
         resolution("body-parser", "1.20.9")
         resolution("cookie", "0.7.2")
