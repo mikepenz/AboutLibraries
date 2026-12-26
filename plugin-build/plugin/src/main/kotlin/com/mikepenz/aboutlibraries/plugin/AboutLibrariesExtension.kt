@@ -4,6 +4,7 @@ import org.gradle.api.Action
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.SetProperty
@@ -96,6 +97,8 @@ abstract class AboutLibrariesExtension {
             it.allowedLicensesMap.convention(emptyMap())
             it.additionalLicenses.convention(emptySet())
             it.includeLicenses.convention(emptySet())
+            it.preferredLicenses.convention(emptyList())
+            it.preferredLicensesPerLibrary.convention(emptyMap())
             it.strictMode.convention(StrictMode.IGNORE)
         }
     }
@@ -585,6 +588,44 @@ abstract class LicenseConfig @Inject constructor() {
      */
     @get:Optional
     abstract val includeLicenses: SetProperty<String>
+
+    /**
+     * Ordered license preference for libraries which declare more than one license. The first entry
+     * matching one of the library's licenses is kept, all other licenses are removed from that library.
+     * This happens before the [strictMode] validation, so only the chosen license is validated and exported.
+     *
+     * A library without any matching license keeps all of its licenses.
+     *
+     * Only enable this if the licenses of your multi-licensed dependencies are alternatives to choose from.
+     * A library listing multiple licenses which all apply can be exempted via [preferredLicensesPerLibrary].
+     *
+     * ```
+     * aboutLibraries {
+     *   license {
+     *      preferredLicenses.addAll("Apache-2.0", "MIT")
+     *   }
+     * }
+     * ```
+     *
+     * Matching is case-insensitive and supports SPDX IDs, license names, and license URLs.
+     */
+    abstract val preferredLicenses: ListProperty<String>
+
+    /**
+     * Replaces [preferredLicenses] for specific libraries. The key is the `uniqueId` or `groupId` of the
+     * library (`uniqueId` wins), the value is the ordered license preference for it.
+     * An empty list keeps all licenses of that library.
+     *
+     * ```
+     * aboutLibraries {
+     *   license {
+     *      preferredLicensesPerLibrary.put("org.bytedeco:javacpp", listOf("GPL-2.0-only"))
+     *      preferredLicensesPerLibrary.put("com.example.bundled", emptyList())
+     *   }
+     * }
+     * ```
+     */
+    abstract val preferredLicensesPerLibrary: MapProperty<String, List<String>>
 
     /**
      * Enables an exceptional strictMode which will either log or crash the build in case non allowed licenses are detected.

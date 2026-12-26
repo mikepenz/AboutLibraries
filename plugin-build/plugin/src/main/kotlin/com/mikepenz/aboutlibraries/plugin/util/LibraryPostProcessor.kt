@@ -34,7 +34,12 @@ internal class LibraryPostProcessor(
     gitHubToken: String? = null,
     private val includeTargets: Boolean = false,
     private val configToTarget: Map<String, String> = emptyMap(),
+    private val preferredLicenses: List<String> = emptyList(),
+    private val preferredLicensesPerLibrary: Map<String, List<String>> = emptyMap(),
 ) {
+    /** Licenses the user asked to always include, kept even if no library ends up using them. */
+    private val requestedLicenses: Set<String> = additionalLicenses.mapNotNullTo(HashSet()) { SpdxLicense.find(it)?.id }
+
     private val additionalLicenses: MutableSet<String> = additionalLicenses.toMutableSet()
 
     private val api = Api.create(offlineMode, gitHubToken)
@@ -246,6 +251,8 @@ internal class LibraryPostProcessor(
             }
         }
 
+        applyLicensePreference(librariesList, licensesMap)
+
         // Download content for all licenses missing the content
         licensesMap.values.forEach {
             if (it.content.isNullOrBlank()) {
@@ -262,6 +269,37 @@ internal class LibraryPostProcessor(
             licensesMap
         )
     }
+
+    /**
+     * Reduces multi-licensed libraries to the single license preferred by the user, and drops the
+     * licenses no library refers to anymore, so they are neither validated nor exported.
+     */
+    private fun applyLicensePreference(libraries: List<Library>, licensesMap: MutableMap<String, License>) {
+        if (preferredLicenses.isEmpty() && preferredLicensesPerLibrary.isEmpty()) return
+
+        val removed = HashSet<String>()
+        libraries.forEach { library ->
+            if (library.licenses.size < 2) return@forEach
+
+            val preference = preferredLicensesPerLibrary[library.uniqueId]
+                ?: preferredLicensesPerLibrary[library.groupId]
+                ?: preferredLicenses
+
+            val chosen = preference.firstNotNullOfOrNull { preferred ->
+                library.licenses.firstOrNull { hash -> licensesMap[hash].matches(hash, preferred) }
+            } ?: return@forEach
+
+            LOGGER.info("Using preferred license `$chosen` for ${library.uniqueId}")
+            removed.addAll(library.licenses - chosen)
+            library.licenses = setOf(chosen)
+        }
+
+        val used = libraries.flatMapTo(HashSet()) { it.licenses }
+        removed.filter { it !in used && it !in requestedLicenses }.forEach { licensesMap.remove(it) }
+    }
+
+    private fun License?.matches(hash: String, value: String): Boolean =
+        listOfNotNull(hash, this?.spdxId, this?.name, this?.url).any { it.equals(value, ignoreCase = true) }
 
     /**
      * `uniqueId` of a resolved artifact → `uniqueId` of the module it is a platform artifact of.
