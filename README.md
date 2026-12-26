@@ -269,6 +269,14 @@ aboutLibraries {
             "NOASSERTION" to listOf("org.jetbrains.kotlinx"),
         )
 
+        // For libraries declaring multiple licenses, keep only the first one matching this order (SPDX ID, name or URL).
+        // Applied before the `strictMode` check. Libraries without any match keep all their licenses.
+        // Only use this if the licenses of your dependencies are alternatives to choose from.
+        // preferredLicenses.addAll("Apache-2.0", "MIT")
+
+        // Replaces `preferredLicenses` for a library (`uniqueId` or `groupId`). An empty list keeps all licenses.
+        // preferredLicensesPerLibrary.put("com.example:library", emptyList())
+
         // Full license text for license IDs mentioned here will be included, even if no detected dependency uses them.
         // additionalLicenses.addAll("mit", "mpl_2_0")
     }

@@ -121,6 +121,12 @@ abstract class BaseAboutLibrariesTask : DefaultTask() {
     val includeLicenses = extension.license.includeLicenses
 
     @Input
+    val preferredLicenses = extension.license.preferredLicenses
+
+    @Input
+    val preferredLicensesPerLibrary = extension.license.preferredLicensesPerLibrary
+
+    @Input
     @Optional
     val gitHubApiToken = extension.collect.gitHubApiToken
 
@@ -490,6 +496,8 @@ abstract class BaseAboutLibrariesTask : DefaultTask() {
             configFolder = realPath,
             exclusionPatterns = exclusionPatterns.get(),
             includeLicenses = includeLicenses.get(),
+            preferredLicenses = preferredLicenses.get(),
+            preferredLicensesPerLibrary = preferredLicensesPerLibrary.get(),
             offlineMode = offlineMode.get(),
             fetchRemoteLicense = fetchRemoteLicense.get(),
             fetchRemoteFunding = fetchRemoteFunding.get(),
