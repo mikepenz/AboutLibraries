@@ -39,6 +39,12 @@ kotlin {
                 implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
             }
         }
+
+        val jvmTest by getting {
+            dependencies {
+                implementation(kotlin("test-junit"))
+            }
+        }
     }
 }
 

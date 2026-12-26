@@ -95,7 +95,7 @@ fun LibraryActions(
     }
 }
 
-private fun dispatchAction(
+internal fun dispatchAction(
     library: Library,
     kind: LibraryActionKind,
     url: String?,
@@ -104,13 +104,20 @@ private fun dispatchAction(
     uriHandler: UriHandler,
 ) {
     val consumed = onActionClick?.invoke(library, kind) ?: false
-    if (!consumed) {
-        if (!url.isNullOrBlank()) {
-            uriHandler.openUri(url)
-        } else if (kind == LibraryActionKind.License && onLicenseContentRequest != null) {
-            onLicenseContentRequest(library)
-        }
+    if (consumed) return
+    val opened = !url.isNullOrBlank() && uriHandler.tryOpenUri(url)
+    if (!opened && kind == LibraryActionKind.License) {
+        onLicenseContentRequest?.invoke(library)
     }
+}
+
+/** Returns `false` if the platform can't open the [url], for example on a device without a browser. */
+private fun UriHandler.tryOpenUri(url: String): Boolean = try {
+    openUri(url)
+    true
+} catch (t: Throwable) {
+    println("Failed to open url: $url // ${t.message}")
+    false
 }
 
 @Composable
