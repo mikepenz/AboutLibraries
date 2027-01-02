@@ -25,7 +25,7 @@ dependencyResolutionManagement {
 
     versionCatalogs {
         create("baseLibs") {
-            from("com.mikepenz:version-catalog:0.25.1")
+            from("com.mikepenz:version-catalog:0.26.0")
         }
     }
 }
